@@ -125,3 +125,6 @@ school_manager/
 Définir `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=0` et `DJANGO_ALLOWED_HOSTS`, passer à
 PostgreSQL, traiter les redirections `next` de façon sûre, limiter les tentatives de
 connexion et configurer HTTPS.
+
+
+Ndeye khady gaye APD P7

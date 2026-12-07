@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Page introuvable · School Manager{% endblock %}
+{% block content %}
+    <div class="card notice">
+        <h1>Page introuvable (404)</h1>
+        <p>La page demandée n'existe pas ou a été supprimée.</p>
+        <a class="btn btn-secondary" href="{% url 'pages:home' %}">Retour à l'accueil</a>
+    </div>
+{% endblock %}

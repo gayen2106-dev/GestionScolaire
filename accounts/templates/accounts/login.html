@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Connexion · School Manager{% endblock %}
+{% block content %}
+    <div class="auth-wrap">
+        <h1>Connexion à School Manager</h1>
+        <form method="post" class="card-form">
+            {% csrf_token %}
+            <label for="username">Nom d'utilisateur</label>
+            <input id="username" name="username" type="text" autocomplete="username" autofocus required>
+            <label for="password">Mot de passe</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <div class="actions">
+                <button type="submit" class="btn btn-primary">Se connecter</button>
+            </div>
+        </form>
+    </div>
+{% endblock %}

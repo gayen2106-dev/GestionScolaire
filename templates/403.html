@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Accès refusé · School Manager{% endblock %}
+{% block content %}
+    <div class="card notice">
+        <h1>Accès refusé (403)</h1>
+        <p>Votre compte n'a pas la permission d'effectuer cette action.</p>
+        <a class="btn btn-secondary" href="{% url 'pages:home' %}">Retour à l'accueil</a>
+    </div>
+{% endblock %}

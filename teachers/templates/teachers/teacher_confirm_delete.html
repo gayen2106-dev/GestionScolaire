@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Supprimer {{ teacher }} · School Manager{% endblock %}
+{% block content %}
+    <h1>Supprimer {{ teacher }} ?</h1>
+    <form method="post" class="card-form">
+        {% csrf_token %}
+        <p>Cette action est définitive : la fiche de <strong>{{ teacher }}</strong> sera effacée.</p>
+        <div class="actions">
+            <button type="submit" class="btn btn-danger">Confirmer</button>
+            <a class="btn btn-secondary" href="{% url 'teachers:list' %}">Annuler</a>
+        </div>
+    </form>
+{% endblock %}

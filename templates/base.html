@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}School Manager{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'students/style.css' %}">
+</head>
+<body>
+    <header>
+        <a class="brand" href="{% url 'pages:home' %}">School Manager</a>
+        <nav aria-label="Navigation principale">
+            {% with current=request.resolver_match.view_name section=request.resolver_match.namespace %}
+                {% if user.is_authenticated %}
+                    <a href="{% url 'pages:home' %}" {% if current == 'pages:home' %}class="active"{% endif %}>Accueil</a>
+                {% endif %}
+                {% if perms.students.view_student %}
+                    <a href="{% url 'students:list' %}" {% if section == 'students' %}class="active"{% endif %}>Étudiants</a>
+                {% endif %}
+                {% if perms.teachers.view_teacher %}
+                    <a href="{% url 'teachers:list' %}" {% if section == 'teachers' %}class="active"{% endif %}>Enseignants</a>
+                {% endif %}
+                <a href="{% url 'pages:about' %}" {% if current == 'pages:about' %}class="active"{% endif %}>À propos</a>
+
+                {% if user.is_authenticated %}
+                    <span class="user">Bonjour {{ user.username }}</span>
+                    <form method="post" action="{% url 'accounts:logout' %}">
+                        {% csrf_token %}
+                        <button type="submit">Se déconnecter</button>
+                    </form>
+                {% else %}
+                    <a class="login-link" href="{% url 'accounts:login' %}">Se connecter</a>
+                {% endif %}
+            {% endwith %}
+        </nav>
+    </header>
+
+    <main>
+        {% for message in messages %}
+            <p class="message {{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>© 2026 School Manager · ISEP-AT · Projet de formation Django</p>
+    </footer>
+</body>
+</html>

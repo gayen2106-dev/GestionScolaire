@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Accueil · School Manager{% endblock %}
+{% block content %}
+    <h1>Bienvenue dans School Manager</h1>
+    <p class="lead">Établissement : <strong>{{ school_name }}</strong></p>
+
+    <section class="stats" aria-label="Effectifs">
+        <div class="stat">
+            <span class="stat-value">{{ nb_students }}</span>
+            <span class="stat-label">étudiant{{ nb_students|pluralize }}</span>
+        </div>
+        <div class="stat">
+            <span class="stat-value">{{ nb_active }}</span>
+            <span class="stat-label">actif{{ nb_active|pluralize }}</span>
+        </div>
+    </section>
+
+    <div class="actions">
+        {% if perms.students.view_student %}
+            <a class="btn btn-primary" href="{% url 'students:list' %}">Voir la liste des étudiants</a>
+        {% endif %}
+        {% if perms.teachers.view_teacher %}
+            <a class="btn btn-secondary" href="{% url 'teachers:list' %}">Voir les enseignants</a>
+        {% endif %}
+    </div>
+{% endblock %}
